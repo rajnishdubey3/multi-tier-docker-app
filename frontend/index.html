@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tier Docker Application</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #response {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Containerization with Docker</h1>
+        <h1>Multi-Tier Docker Application</h1>
+
+        <p>Frontend + Flask API + Redis Database</p>
+
+        <button onclick="getMessage()">
+            Get Backend Response
+        </button>
+
+        <div id="response"></div>
+
+    </div>
+
+    <script>
+
+        async function getMessage() {
+
+            try {
+
+                const response = await fetch("http://localhost:5000");
+
+                const data = await response.text();
+
+                document.getElementById("response").innerHTML = data;
+
+            } catch (error) {
+
+                document.getElementById("response").innerHTML =
+                    "Error connecting to backend API";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
